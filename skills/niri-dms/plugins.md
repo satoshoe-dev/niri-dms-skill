@@ -89,6 +89,12 @@ Enabling loads the plugin; it still has to be placed:
 
 DMS 1.6 skips plugin surfaces it does not know (`dash`, `dashCard`) with a log line and loads the rest. DMS 2.0 drops the whole plugin when a component listed in `plugin.json` is missing, so check the log after updating a plugin.
 
+Since 2.0 the old `Dank*` widgets (`DankIcon`, `DankButton`, `DankPopout`, ...) only forward to
+the `D*` widgets in `qs.DCommon.Widgets` and log `[Deprecation:28] ... Used by the "<plugin>"
+plugin` as ERROR on every load. They still work in 2.1; new code should use the `D*` names.
+2.1 also removed some shader files from `Shaders/qsb/` (for example `blob.frag.qsb`). A plugin
+that points at a DMS shader draws nothing once the file is gone; ship your own copy instead.
+
 Bar layouts and tile lists are arrays, so `settings set` cannot change them;
 see "Changing a setting" in [dms.md](dms.md).
 

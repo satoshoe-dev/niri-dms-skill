@@ -96,6 +96,13 @@ shell's own logging verbose. Quickshell crash reports land in
   - `dms setup <name>` (`binds`, `colors`, `layout`, `outputs`, `cursor`, `windowrules`, `alttab`) creates a missing or empty fragment and leaves existing ones alone; plain `dms setup` is interactive, so leave that to the user
   - `dms config resolve-include niri <file>.kdl` for each `include` DMS expects
   - `dms plugins update --check` and `dms ipc call plugins list` to see plugins that no longer load
+- DMS 2.1 ships as the package `dux-shell` on Arch-based systems. A `pacman -Syu`
+  replaces `dms-shell` with it without asking, so a version jump can arrive with
+  an ordinary system update. Check `dms version` after updates.
+- Quickshell logs `built against Qt X but the system has updated to Qt Y` when
+  Qt was updated without a rebuilt `quickshell` package. The shell may crash
+  until the distribution ships a rebuild (or the user builds it); rolling Qt
+  back drags other packages along.
 - Keep backups (`dms backup create`) before updating so the user can compare.
 
 ## Reporting upstream
